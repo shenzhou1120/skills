@@ -1,0 +1,7 @@
+interface:
+  display_name: "Thesis Plot Style"
+  short_description: "Applies the user's default thesis figure styling."
+  default_prompt: "Use $thesis-plot-style to create or revise a compact manuscript-ready Matplotlib figure."
+
+policy:
+  allow_implicit_invocation: true
