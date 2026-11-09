@@ -1,6 +1,6 @@
 ---
 name: thesis-plot-style
-description: Use when creating, revising, auditing, or polishing plots for the user's PhD thesis, manuscript figures, scientific charts, Matplotlib scripts, or Python figure styling. Applies the user's default plot style: Times New Roman typography, light gray dashed grids, compact paper-friendly sizes, in-plot legends when possible, no plot titles in figure panels, and axis limits computed from the data range with lower bounds rounded down and upper bounds rounded up.
+description: "Use when creating, revising, auditing, or polishing plots for the user's PhD thesis, manuscript figures, scientific charts, Matplotlib scripts, or Python figure styling. Applies the user's default plot style: Times New Roman typography, light gray dashed grids, compact paper-friendly sizes, in-plot legends when possible, no plot titles in figure panels, and axis limits computed from the data range with lower bounds rounded down and upper bounds rounded up."
 ---
 
 # Thesis Plot Style
@@ -115,8 +115,29 @@ plt.title("...")
 ```
 
 Put the explanation in the manuscript figure legend, slide text, caption, or surrounding
-document instead. Use panel labels such as `A`, `B`, `C` only when building multi-panel
-figures.
+document instead. Use panel labels only when building multi-panel figures.
+
+## Panel Label Rule
+
+Use bold lowercase letters in parentheses: `(a)`, `(b)`, `(c)`, and so on, ordered
+left to right and then top to bottom. Place each label outside the axes frame at the
+upper-left of its subplot, not inside the plotting area. Keep labels clear of ticks,
+axis labels, statistical annotations, and neighboring panels.
+
+```python
+# 坐标相对于子图边框；负 x 与大于 1 的 y 将标号放到框外左上方。
+ax.text(
+    -0.14, 1.045, f"({chr(97 + panel_index)})",
+    transform=ax.transAxes,
+    ha="left", va="bottom",
+    fontsize=12, fontweight="bold",
+    clip_on=False,
+)
+```
+
+The offsets are a starting point; adjust them to the layout while keeping the labels
+outside the upper-left corner. Reserve sufficient layout space and verify that labels
+remain visible in both PNG and PDF exports (for example, with `bbox_inches="tight"`).
 
 ## Metric Label Rule
 
@@ -140,6 +161,8 @@ normalized, in which case label it clearly, such as `Normalized RMSE`.
 - Confirm all four plot spines are visible so the panel has a full surrounding frame.
 - Confirm the legend is inside the plot unless it hides data; otherwise place it below.
 - Confirm no ordinary single-panel plot title is present.
+- Confirm multi-panel labels use bold lowercase parentheses, such as `(a)`, outside each subplot frame at the upper-left, without clipping or overlaps.
 - Confirm every RMSE value includes the correct unit, unless it is explicitly normalized or dimensionless.
 - Confirm x/y limits are computed from the full displayed data range, with lower bounds rounded down and upper bounds rounded up.
 - Confirm the selected figure size is compact for single panels and enlarged only for multi-panel layouts.
+
