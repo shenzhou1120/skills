@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "47524c19-bf7e-486a-b5a5-84c8fece10f8",
+  "path": "skills/thesis-plot-style",
+  "path_key": "skills/thesis-plot-style",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
